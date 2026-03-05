@@ -1,0 +1,23 @@
+name: print holamundo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      user_name: # Este es el ID que usarás luego
+        description: "nombre de usuario" # Lo que ve el usuario
+        required: true # ¿Es obligatorio? (true/false)
+        default: "odonml" # Texto predefinido
+        type: string # Tipo de dato (string, boolean, choice, environment)# Permite ejecutarlo manualmente desde la pestaña Actions
+
+jobs:
+  print_name_user:
+    runs-on: ubuntu-latest
+    #permissions:
+     # issues: write # Importante: permite a la Action escribir en tu repo
+
+    steps:
+      - name: Verificar el usuario
+        run: |
+          echo "Usuario ingresado: ${{ github.event.inputs.user_name }}"
